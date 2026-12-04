@@ -146,25 +146,19 @@ def run(only: str = "", dry_run: bool = False, today: date | None = None, source
             r["first_seen"] = state.pages[url]["first_seen"][:10]
         state.items[url] = records
 
-    for src in load_sources():
-        if only and only not in src["url"]:
-            continue
-        if source_type and (src.get("source_type") or "single_call") != source_type:
-            continue
-        report["sources"] += 1
-        name = src.get("name") or src["url"]
+    def process_source(src: dict, name: str) -> None:
         method = (src.get("fetch_method") or "html").strip()
         stype = (src.get("source_type") or "single_call").strip()
         if method == "manual":
             report["manual"].append({"name": name, "url": src["url"], "notes": src.get("notes", "")})
-            continue
+            return
         if stype in ("listing", "feed"):
             urls, lpage = listing_item_urls(fetcher, src)
             report["pages_fetched"] += 1
             if not lpage.ok and not urls:
                 report["failures"].append({"url": src["url"], "source": name, "failure": lpage.failure or "other",
                                            "http_code": lpage.status, "detail": lpage.detail})
-                continue
+                return
             # Only IDs this listing has never shown before are fetched; at most `cap` per run, the rest wait
             # for the next run (so a big listing is worked through over a few days).
             done = []
@@ -176,6 +170,19 @@ def run(only: str = "", dry_run: bool = False, today: date | None = None, source
             state.mark_listing_seen(src["url"], done)
         else:
             handle_page(src["url"], name)
+
+    for src in load_sources():
+        if only and only not in src["url"]:
+            continue
+        if source_type and (src.get("source_type") or "single_call") != source_type:
+            continue
+        report["sources"] += 1
+        name = src.get("name") or src["url"]
+        try:
+            process_source(src, name)
+        except Exception as e:  # noqa: BLE001 - one odd page must not stop the run
+            report["failures"].append({"url": src["url"], "source": name, "failure": "other",
+                                       "http_code": "", "detail": f"{type(e).__name__}: {e}"[:200]})
         state.save()   # after every source, so a crash loses little
 
     # current items (every page still in the store), for the digest

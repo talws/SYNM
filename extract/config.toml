@@ -1,7 +1,7 @@
 # SYNM pipeline settings. Secrets never go here: they come from environment variables or GitHub Secrets.
 
 [crawler]
-user_agent = "SYNM-opportunities-pipeline/0.1 (+https://github.com/talws/synm-pipeline)"
+user_agent = "SYNM-opportunities-pipeline/0.1 (+https://github.com/talws/SYNM)"
 delay_seconds = 4          # at least this long between two requests to the same host
 timeout_seconds = 30
 respect_robots = true      # never switch off: a disallowed page is recorded, not fetched
@@ -30,4 +30,4 @@ non_european = "include"
 [notify]
 ntfy_server = "https://ntfy.sh"
 # Link shown in the ntfy message and the email: the GitHub Pages table. Empty = no link.
-pages_url = "https://talws.github.io/synm-pipeline/"
+pages_url = "https://talws.github.io/SYNM/"

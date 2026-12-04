@@ -66,7 +66,10 @@ def links(html: str, base: str, same_site: bool = True) -> list[tuple[str, str]]
         href = a["href"].strip()
         if href.startswith(("mailto:", "tel:", "javascript:", "#")):
             continue
-        u = urljoin(base, href).split("#")[0]
+        try:
+            u = urljoin(base, href).split("#")[0]
+        except ValueError:          # malformed href (e.g. "http://[field_x]"): skip it
+            continue
         if same_site and urlsplit(u).netloc.lower().removeprefix("www.") != host:
             continue
         if u in seen:

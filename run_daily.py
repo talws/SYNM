@@ -43,6 +43,8 @@ def build_outputs(today: date, cfg: dict) -> tuple[list[dict], dict, Path]:
     shutil.copy(html_p, site / "index.html")
     shutil.copy(csv_p, site / "items.csv")
     shutil.copy(out / "items.json", site / "items.json")
+    for f in ("synm-filler.js", "install.html"):          # the form filler, served next to items.json
+        shutil.copy(ROOT / "bookmarklet" / f, site / f)
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return rows, report, out
 

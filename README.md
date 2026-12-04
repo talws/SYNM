@@ -1,9 +1,11 @@
 # SYNM opportunities pipeline
 
+**Not technical? Start with [docs/GUIDE.md](docs/GUIDE.md)**: the daily routine and the one-time setup, step by step.
+
 Finds arts and culture opportunities (open calls, residencies, grants, funding schemes, mentoring and
 training programmes, showcases) on European websites, extracts each into a fixed record that uses
 [SYNM](https://creativesunite.eu/synm/)'s labels, and delivers a reviewed list every day: email, a phone
-notification and a [web table](https://talws.github.io/synm-pipeline/). A userscript then helps a person fill
+notification and a [web table](https://talws.github.io/SYNM/). A userscript then helps a person fill
 SYNM's Contribute form, one item at a time.
 
 It runs from this repository with your own accounts. It doesn't depend on any one machine or paid service:
