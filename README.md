@@ -21,12 +21,14 @@ out/       dated outputs
 docs/      POSTING_OPTIONS.md (every way to get items onto SYNM, with pros and cons)
 ```
 
-## From fork to first digest (about 20 minutes)
+## From a new copy to the first digest (about 20 minutes, all in the browser)
 
-**Forking note:** a fork of a public repository stays public. For a private copy, use GitHub's
-*Import repository* or mirror it instead. Private repositories use your Actions minutes; public ones don't.
+Nothing needs to run on your own computer: GitHub Actions does the work. Keep your copy **public**: daily runs
+and GitHub Pages are then free. A private copy uses your Actions minutes, and GitHub Pages on a private
+repository needs a paid plan.
 
-1. **Fork** (or import) this repository.
+1. **Copy** this repository: click **Use this template** → *Create a new repository*. This is a template, so
+   your copy is independent and scheduled runs work in it straight away (forks start with them switched off).
 2. **Pick an LLM.** Edit `extract/config.toml` → `[llm] provider`. The default is `deepseek` because it's cheap.
    Get a key from that provider.
 3. **Add secrets.** Go to Settings → Secrets and variables → Actions → New repository secret:
@@ -37,12 +39,13 @@ docs/      POSTING_OPTIONS.md (every way to get items onto SYNM, with pros and c
      not the account password;
    - phone (optional): `NTFY_TOPIC`, a long random name such as `synm-7f3k9q2x`. Install the
      [ntfy app](https://ntfy.sh) and subscribe to that topic. Anyone who knows the name can read it, so make it unguessable.
-4. **Turn on Pages.** Go to Settings → Pages → Source: *GitHub Actions*. Then set `pages_url` in
-   `extract/config.toml` to your own `https://<you>.github.io/<repo>/`.
+4. **Turn on Pages.** Go to Settings → Pages → Source: *GitHub Actions*. The address
+   (`https://<you>.github.io/<repo>/`) is worked out automatically.
 5. **Run it.** Go to Actions → *Daily SYNM run* → *Run workflow*. After that it runs every day at 06:00 UTC.
    The first run reads every source, so it takes longer and costs more than later runs.
-6. **Post items.** Install the userscript as described in [docs/POSTING_OPTIONS.md](docs/POSTING_OPTIONS.md).
-   Change `ITEMS_URL`, `@connect`, `@updateURL` and `@downloadURL` in it to your own Pages address.
+6. **Post items.** Open `https://<you>.github.io/<repo>/install.html` and drag the button to the bookmarks bar.
+   The userscript alternative ([docs/POSTING_OPTIONS.md](docs/POSTING_OPTIONS.md)) points at `talws/SYNM`; in
+   another copy, change `@require`, `@updateURL` and `@downloadURL` to your own addresses.
 
 ## Run modes
 

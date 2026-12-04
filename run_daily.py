@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 import traceback
@@ -26,12 +27,22 @@ from extract import load_config  # noqa: E402
 from extract.run import run  # noqa: E402
 
 
+def pages_url_for(cfg: dict) -> str:
+    """The GitHub Pages address: from config.toml, or from the repository Actions is running in."""
+    url = (cfg["notify"].get("pages_url") or "").strip()
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    if not url and "/" in repo:
+        owner, name = repo.split("/", 1)
+        url = f"https://{owner.lower()}.github.io/{name}/"
+    return url
+
+
 def build_outputs(today: date, cfg: dict) -> tuple[list[dict], dict, Path]:
     out = ROOT / "out" / today.isoformat()
     items = json.loads((out / "items_raw.json").read_text(encoding="utf-8"))
     report = json.loads((out / "run_report.json").read_text(encoding="utf-8"))
     d = cfg["digest"]
-    pages_url = cfg["notify"].get("pages_url", "")
+    pages_url = pages_url_for(cfg)
     rows = build_digest.build(items, today, d["window_hours"], d["expiring_days"], d["non_european"])
     stamp = today.isoformat()
     csv_p, html_p = out / f"SYNM items {stamp}.csv", out / f"SYNM email {stamp}.html"
@@ -58,7 +69,7 @@ def main() -> int:
     a = ap.parse_args()
     today = date.fromisoformat(a.date) if a.date else date.today()
     cfg = load_config()
-    pages_url = cfg["notify"].get("pages_url", "")
+    pages_url = pages_url_for(cfg)
     try:
         run(a.only, a.dry_run, today)
         rows, report, out = build_outputs(today, cfg)

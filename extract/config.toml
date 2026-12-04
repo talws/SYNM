@@ -29,5 +29,7 @@ non_european = "include"
 
 [notify]
 ntfy_server = "https://ntfy.sh"
-# Link shown in the ntfy message and the email: the GitHub Pages table. Empty = no link.
-pages_url = "https://talws.github.io/SYNM/"
+# Link shown in the ntfy message and the email: the GitHub Pages table.
+# Empty = worked out automatically in GitHub Actions (https://<owner>.github.io/<repo>/), so a copy of this
+# repository under another account needs no change here.
+pages_url = ""
