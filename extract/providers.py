@@ -98,7 +98,7 @@ class OpenAICompatible(Provider):
             fmt = {"type": "json_object"}
             system = system + "\nReturn only a JSON object with this JSON Schema:\n" + json.dumps(schema)
         body = {"model": self.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                "response_format": fmt}
+                "response_format": fmt, "max_tokens": 8000}   # a listing page with many calls needs room
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         if self.name == "openrouter":
             headers["X-Title"] = "SYNM opportunities pipeline"

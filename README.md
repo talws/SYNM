@@ -1,6 +1,7 @@
 # SYNM opportunities pipeline
 
-**Not technical? Start with [docs/GUIDE.md](docs/GUIDE.md)**: the daily routine and the one-time setup, step by step.
+**Not technical? Start with [docs/GUIDE.md](docs/GUIDE.md)**: the one-time setup and the daily routine, step by step.
+**Στα ελληνικά:** [docs/odigos.html](docs/odigos.html), also published on each copy's web page as `odigos.html`.
 
 Finds arts and culture opportunities (open calls, residencies, grants, funding schemes, mentoring and
 training programmes, showcases) on European websites, extracts each into a fixed record that uses

@@ -41,8 +41,11 @@ def system_prompt() -> str:
     return f"""You extract arts and culture opportunities (open calls, residencies, grants, funding schemes,
 mentoring and training programmes, showcases) from one web page, for the SYNM index of Creatives Unite.
 
-Return JSON matching the schema. One object in "items" per distinct opportunity on the page; an empty list
-and is_opportunity_page=false if the page holds none (a news item, an index of past calls, an error page).
+Return JSON matching the schema. If the page is about one opportunity, return only that one: ignore
+"related", "more opportunities", "you may also like" and similar lists in sidebars and footers. If the page is
+a list of current calls, return one object per call that has its own details on this page. Return an empty
+list and is_opportunity_page=false if the page holds none (a news item, a report on past winners, an index of
+past calls, an error page).
 
 Rules:
 - Never invent a value. If the page does not state it, leave the field "" (amount_eur: null) and say what is

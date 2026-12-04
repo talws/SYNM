@@ -150,7 +150,8 @@ def write_html(rows, path, today, hours, report=None, pages_url=""):
         base = pages_url.rstrip("/") + "/"
         parts.append(f'<p style="margin:0 0 16px;font-size:13px;"><a href="{e(base)}">This digest online</a> · '
                      f'<a href="{e(base)}items.csv">Spreadsheet (CSV)</a> · '
-                     f'<a href="{e(base)}install.html">How to post items to SYNM</a></p>')
+                     f'<a href="{e(base)}install.html">How to post items to SYNM</a> · '
+                     f'<a href="{e(base)}odigos.html">Οδηγός (ελληνικά)</a></p>')
     for r in open_rows:
         color = STATUS_COLOR.get(r["status"], "#1c1917")
         badge = ""

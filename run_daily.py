@@ -56,6 +56,7 @@ def build_outputs(today: date, cfg: dict) -> tuple[list[dict], dict, Path]:
     shutil.copy(out / "items.json", site / "items.json")
     for f in ("synm-filler.js", "install.html"):          # the form filler, served next to items.json
         shutil.copy(ROOT / "bookmarklet" / f, site / f)
+    shutil.copy(ROOT / "docs" / "odigos.html", site / "odigos.html")   # the guide in Greek
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return rows, report, out
 
